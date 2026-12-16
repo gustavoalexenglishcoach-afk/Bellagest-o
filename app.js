@@ -44,7 +44,7 @@ async function setupNotifications(){
   }
  }).subscribe();
  const btn=$("#enableNotifications");
- if(btn){btn.disabled=!("serviceWorker" in navigator)||!("PushManager" in window);$("#notificationStatus").textContent=btn.disabled?"Notificações push não são compatíveis neste navegador.":"Ative para receber avisos de novos agendamentos neste dispositivo.";}
+ if(btn){btn.disabled=!("serviceWorker" in navigator)||!("PushManager" in window);if(btn.disabled){$("#notificationStatus").textContent="Notificações push não são compatíveis neste navegador.";}else{const reg=await navigator.serviceWorker.getRegistration();const sub=reg?await reg.pushManager.getSubscription():null;if(sub){btn.textContent="✓ Notificações ativadas";$("#notificationStatus").textContent="Este dispositivo já está inscrito para receber avisos.";}else{$("#notificationStatus").textContent="Ative para receber avisos de novos agendamentos neste dispositivo.";}}}
 }
 async function enablePushNotifications(){
  if(!state.user)return;
@@ -58,7 +58,7 @@ async function enablePushNotifications(){
   const json=subscription.toJSON();
   const {error}=await supabase.from("push_subscriptions").upsert({user_id:state.user.id,endpoint:json.endpoint,p256dh:json.keys.p256dh,auth:json.keys.auth,updated_at:new Date().toISOString()},{onConflict:"user_id,endpoint"});
   if(error)throw error;
-  $("#notificationStatus").textContent="Notificações ativadas neste dispositivo.";
+  $("#notificationStatus").textContent="Notificações ativadas neste dispositivo.";$("#enableNotifications").textContent="✓ Notificações ativadas";
   alert("Pronto! Este dispositivo está inscrito para receber notificações do BellaGestão.");
  }catch(error){console.error(error);alert("Não foi possível ativar as notificações: "+(error.message||error));}
 }
