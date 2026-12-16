@@ -10,7 +10,7 @@ function bookingUrl(){return location.origin+location.pathname+"?agendar="+encod
 function showOwner(){
  const wrap=$("#bookingTools");if(!wrap||!owner)return;
  wrap.classList.remove("hidden");
- $("#bookingLink").value=bookingUrl();
+ $("#bookingLink").value=bookingUrl();if($("#greetingMessage"))$("#greetingMessage").value=page?.greeting_message||"Olá! Seja bem-vinda 💗 Veja meus serviços, valores e solicite seu horário: {link}";
  $("#publishState").textContent=page?.published?"Página publicada e pronta para receber solicitações.":"Sua página ainda não está publicada.";
  $("#businessHours").innerHTML=days.map((name,i)=>{const h=hours.find(x=>x.weekday===i+1)||{is_open:i<6,opens_at:"09:00",closes_at:"18:00"};return '<div class="hours-row"><b>'+name+'</b><label><input type="checkbox" data-open="'+(i+1)+'" '+(h.is_open?"checked":"")+'> Atende</label><input type="time" data-start="'+(i+1)+'" value="'+String(h.opens_at).slice(0,5)+'" '+(!h.is_open?"disabled":"")+'><span>até</span><input type="time" data-end="'+(i+1)+'" value="'+String(h.closes_at).slice(0,5)+'" '+(!h.is_open?"disabled":"")+'></div>'}).join("");
 }
@@ -34,7 +34,7 @@ async function publish(){
  const {data:existing}=await db.from("business_pages").select("*").maybeSingle();
  const slug=existing?.slug||("studio-"+owner.id.slice(0,8));
  const theme=existing?.theme||{preset:"blush",primary:"#b77e95",bg:"#fbf7f8",soft:"#f7eaf0"};
- const {data,error}=await db.from("business_pages").upsert({user_id:owner.id,slug,headline:business,bio:$("#businessBio").value.trim(),address:$("#businessAddress").value.trim(),theme,published:true},{onConflict:"user_id"}).select().single();
+ const greeting_message=$("#greetingMessage")?.value.trim()||"Olá! Seja bem-vinda 💗 Veja meus serviços, valores e solicite seu horário: {link}";const {data,error}=await db.from("business_pages").upsert({user_id:owner.id,slug,headline:business,bio:$("#businessBio").value.trim(),address:$("#businessAddress").value.trim(),greeting_message,theme,published:true},{onConflict:"user_id"}).select().single();
  if(error)return alert(error.message);page=data;showOwner();alert("Página publicada! Agora copie e compartilhe seu link.");
 }
 async function publicPage(){
@@ -56,7 +56,7 @@ document.addEventListener("click",async e=>{
  if(e.target.id==="saveHours")await saveHours();
  if(e.target.id==="copyBookingLink"){try{await navigator.clipboard.writeText(bookingUrl());alert("Link copiado!")}catch{alert("Copie o link exibido no campo.")}}
  if(e.target.id==="shareBookingLink"){const url=bookingUrl(),text="Agende seu horário comigo: "+url;if(navigator.share){try{await navigator.share({title:"Agendamento",text,url})}catch{}}else location.href="https://wa.me/?text="+encodeURIComponent(text)}
- if(e.target.id==="copyGreeting"){const msg="Olá! Seja bem-vinda 💗 Veja meus serviços, valores e solicite seu horário: "+bookingUrl();try{await navigator.clipboard.writeText(msg);alert("Mensagem copiada. No WhatsApp Business, cole em Ferramentas comerciais > Mensagem de saudação.")}catch{alert(msg)}}
+ if(e.target.id==="copyGreeting"){const template=$("#greetingMessage")?.value.trim()||"Olá! Seja bem-vinda 💗 Veja meus serviços, valores e solicite seu horário: {link}";const msg=template.split("{link}").join(bookingUrl());try{await navigator.clipboard.writeText(msg);alert("Mensagem copiada. No WhatsApp Business, cole em Ferramentas comerciais > Mensagem de saudação.")}catch{alert(msg)}}
 });
 document.addEventListener("change",e=>{const d=e.target.dataset.open;if(d){$('[data-start="'+d+'"]').disabled=!e.target.checked;$('[data-end="'+d+'"]').disabled=!e.target.checked}});
 if(new URLSearchParams(location.search).has("agendar"))publicPage();else{db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session?.user){owner=session.user;loadOwner()}});loadOwner()}
