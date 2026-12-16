@@ -1,50 +1,71 @@
 # BellaGestão
 
-Aplicativo de gestão para profissionais da beleza, com identidade visual feminina, delicada e moderna.
+Sistema web de gestão para profissionais da beleza, com identidade visual feminina, delicada e moderna. Interface responsiva para computador e celular.
 
-## O que já está conectado
+## Recursos implementados
 
 - Cadastro e login com e-mail e senha pelo Supabase Auth.
-- Perfil profissional básico.
-- Cadastro real de clientes.
-- Cadastro de serviços com preço e duração.
-- Agenda de atendimentos, com alteração de status.
-- Ao marcar um atendimento como concluído, o sistema cria um recebível vinculado ao atendimento (se ainda não existir).
-- Lançamentos financeiros e ação para marcar como pago/recebido.
-- Cadastro de produtos, alertas de estoque mínimo e movimentações de entrada/saída/ajuste com atualização atômica do saldo.
-- Isolamento de dados por conta com Row Level Security (RLS).
+- Perfil profissional e página pública personalizável, com endereço, apresentação, tema e cor principal.
+- Cadastro, edição e exclusão de clientes.
+- Cadastro, edição, ativação/desativação e exclusão de serviços, com preço e duração.
+- Agenda de atendimentos com criação, edição, exclusão e alteração de status.
+- Atualização do telefone da cliente ao editar o telefone no agendamento.
+- Criação de recebível ao concluir um atendimento, evitando duplicidade por agendamento.
+- Lançamentos financeiros com edição, exclusão e marcação de pagamento.
+- Cadastro e edição de produtos, alerta de estoque mínimo e movimentações de entrada, saída e ajuste.
+- Histórico de movimentações de estoque preservado; produto com histórico não pode ser apagado.
+- Configuração de horários de atendimento por dia da semana.
+- Link público para solicitação de agendamento, com validação de serviço, horário, conflitos e limite de solicitações.
+- Mensagem de saudação personalizável para WhatsApp Business, com substituição automática de `{link}`.
+- Painel do proprietário para visão geral de profissionais e assinaturas.
+- Isolamento dos registros privados por conta com Row Level Security (RLS).
 
 ## Banco de dados
 
-Projeto Supabase BellaGestao, região South America (São Paulo).
+Projeto Supabase: BellaGestão, região South America (São Paulo).
 
-Tabelas:
-- profiles
-- clients
-- services
-- appointments
-- financial_entries
-- inventory_products
-- inventory_movements
-- business_pages
+Tabelas principais:
+- `profiles`
+- `clients`
+- `services`
+- `appointments`
+- `financial_entries`
+- `inventory_products`
+- `inventory_movements`
+- `business_pages`
+- `business_hours`
+- `subscriptions`
+- `platform_admins`
 
-Todas as tabelas têm RLS habilitado e as políticas restringem os registros privados ao usuário autenticado. Migrações em `supabase/migrations/` incluem o esquema inicial, endereço da página profissional, índices de chaves estrangeiras e a função segura de movimentação de estoque.
+As tabelas públicas de dados do aplicativo têm RLS habilitado. As operações de estoque usam a função transacional de movimentação para manter o saldo e o histórico consistentes.
 
-## Executar
+Migrações do banco ficam em `supabase/migrations/`.
 
-O frontend é estático e usa módulos ES. Sirva a pasta por um servidor HTTP (não abra o HTML diretamente como arquivo). A biblioteca Supabase JS está fixada via esm.sh no arquivo `app.js`.
+## Executar localmente
 
-A URL do projeto e a chave **publishable** estão configuradas em `app.js`. A chave publishable é própria para uso no navegador; nunca adicione uma chave `service_role` ou uma chave secreta ao frontend ou ao GitHub.
+O frontend é estático e usa módulos ES. Sirva a pasta por um servidor HTTP (não abra o HTML diretamente como arquivo). A biblioteca Supabase JS está fixada via esm.sh em `app.js`.
 
-## Importante: etapa em andamento
+A URL do projeto e a chave **publishable** estão configuradas no frontend. Nunca adicione uma chave `service_role` ou outra chave secreta ao navegador ou ao GitHub.
 
-O app agora autentica usuários e grava/lê os módulos conectados no banco. Ainda faltam:
-- Teste completo de cadastro/login no domínio publicado e ajuste das URLs de confirmação de e-mail.
-- Página pública com link compartilhável e agendamento externo seguro.
-- Upload de fotos/logotipo, personalização visual completa e disponibilidade sem conflitos.
-- Página pública com link compartilhável e agendamento externo seguro.
-- Upload de fotos/logotipo, personalização visual completa e disponibilidade sem conflitos.
-- Edição/exclusão de registros, filtros e relatórios.
-- Testes de ponta a ponta e publicação/validação no Vercel.
+## Publicação na Vercel
 
-Não há dados fictícios de clientes ou faturamento nesta versão conectada. Cada conta começa vazia.
+Importe este repositório GitHub na Vercel:
+`gustavoalexenglishcoach-afk/Bellagest-o`.
+
+Configuração esperada:
+- Framework Preset: Other
+- Root Directory: `./`
+- Build Command: vazio / não definido
+- Output Directory: `./`
+- Install Command: vazio / não definido
+
+O projeto é composto por `index.html`, `app.js` e `booking.js`; não requer etapa de build.
+
+## Validação pendente
+
+- Testar cadastro, login, recuperação de senha e confirmação de e-mail no domínio final.
+- Testar os fluxos completos de edição e exclusão com uma conta de teste.
+- Testar agendamento público em celular e computador, inclusive horários concorrentes.
+- Confirmar o domínio e o deploy de produção na Vercel.
+
+Os testes funcionais ponta a ponta e a publicação final precisam ser confirmados no ambiente hospedado; a presença dos recursos no código não substitui esses testes.
