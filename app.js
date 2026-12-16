@@ -40,7 +40,7 @@ async function setupNotifications(){
   const n=payload.new;
   loadNotifications();
   if("Notification" in window && Notification.permission==="granted"){
-   try{new Notification(n.title,{body:n.body,icon:"/icon-192.png",tag:n.id});}catch{}
+   navigator.serviceWorker.ready.then(reg=>reg.pushManager.getSubscription()).then(sub=>{if(!sub)new Notification(n.title,{body:n.body,tag:n.id});}).catch(()=>{});
   }
  }).subscribe();
  const btn=$("#enableNotifications");
