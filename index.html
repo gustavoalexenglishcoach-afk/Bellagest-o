@@ -138,6 +138,72 @@ td{vertical-align:middle}
  .tablewrap table{min-width:620px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* BellaGestao redesign v2: stronger product hierarchy and operational dashboard */
+:root{--bg:#f5f2f4;--ink:#302630;--muted:#887b87;--line:#e9e1e7;--pink:#a65f7e;--soft:#f4e8ee;--shadow:0 8px 26px rgba(49,32,45,.045)}
+body{background:#f5f2f4;color:#302630}
+.app{grid-template-columns:236px minmax(0,1fr);background:#f5f2f4}
+.sidebar{background:#302630;color:#fff;border:0;padding:28px 15px 20px;gap:25px}
+.sidebar .logo{color:#fff;font-size:27px}
+.sidebar .logo:after{background:#c88ca6}
+.sideprofile{background:#40313e;border:1px solid #574453;color:#fff}
+.sideprofile b{color:#fff}.sideprofile small{color:#c7b8c2}
+.navlabel{color:#ad9ba8}
+.nav button{color:#d4c8d0}
+.nav-icon{background:#40313e;color:#e5bdce}
+.nav button.active,.nav button:hover{background:#594052;color:#fff}
+.nav button.active .nav-icon{background:#79546a;color:#fff}
+.sidebar .btn.light{background:#40313e;border-color:#5b4656;color:#fff}
+.sidebar .sub{color:#b8a8b3}
+.main{max-width:none;padding:30px clamp(22px,3.5vw,54px) 56px}
+.top{margin-bottom:22px}
+.main h1{font:600 29px 'DM Sans',sans-serif;letter-spacing:-1.1px;color:#302630}
+.top .eyebrow{color:#a65f7e;font-size:9px;font-weight:700}
+.sub{color:#887b87}
+.home-hero{min-height:164px;padding:24px 28px;margin-bottom:15px;border:0;border-radius:18px;background:#eadde4}
+.home-hero:after{width:240px;height:240px;right:70px;top:-135px;border-color:#d9c3cf;box-shadow:0 0 0 26px rgba(255,255,255,.17),0 0 0 54px rgba(255,255,255,.13)}
+.home-hero h2{font-size:25px;max-width:490px;color:#382b35}
+.home-hero p{color:#766572}
+.hero-kicker{color:#98617b}
+.hero-orbit{width:100px;height:100px;border-color:#d3b8c6;background:#f5edf1;color:#8e5872;box-shadow:0 0 0 10px rgba(255,255,255,.2)}
+.hero-orbit span{font-size:30px}
+.stats{gap:12px;margin-bottom:14px}
+.stat{min-height:112px;padding:16px 18px;border-radius:15px;border:1px solid #e9e1e7;box-shadow:0 4px 16px rgba(49,32,45,.035);background:#fff}
+.stat:after{display:none}
+.stat strong{font:700 25px 'DM Sans',sans-serif;color:#302630;margin:10px 0 1px}
+.stat:first-child{border-top:3px solid #a65f7e}.stat:nth-child(2){border-top:3px solid #9a88b5}.stat:nth-child(3){border-top:3px solid #82a08e}.stat:nth-child(4){border-top:3px solid #d1a17f}
+.home-insights{grid-template-columns:1.2fr .8fr;gap:13px;margin-bottom:14px}
+.insight-card,.panel{border:1px solid #e9e1e7;border-radius:16px;box-shadow:0 4px 16px rgba(49,32,45,.035);padding:19px;background:#fff}
+.insight-title b,.panel h2{font-family:'DM Sans',sans-serif;font-weight:700;color:#382b35}
+.insight-metric{background:#f6f2f5;border:1px solid #eee7ec}
+.insight-metric b{color:#382b35}
+.week-bar{background:linear-gradient(180deg,#c18ba4,#965a77)}
+.empty{background:#f8f5f7;border:1px dashed #e5d8e1;color:#887b87}
+.btn{background:#965a77;border-radius:10px;box-shadow:none}
+.btn:hover{background:#7f4963;box-shadow:none}
+.btn.light{color:#765365;border-color:#e7dce3}
+.badge{background:#f3e6ed;color:#8f5872}
+.notice{background:#f5eaf0;border-color:#ead9e2;color:#80586d}
+.modalbox{border-radius:17px}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}
+ .sidebar{background:#302630;border-top:1px solid #594653}
+ .nav button{color:#d4c8d0}.nav button.active,.nav button:hover{background:#594052;color:#fff}
+ .nav-icon{color:#e5bdce;background:transparent}
+ .nav button.active .nav-icon{background:#79546a;color:#fff}
+ .main{padding:20px 15px calc(100px + env(safe-area-inset-bottom))}
+ .home-insights{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .home-hero{padding:18px;min-height:0}
+ .home-hero h2{font-size:21px}
+ .hero-orbit{width:58px;height:58px}
+ .hero-orbit span{font-size:21px}
+ .stats{gap:8px}
+ .stat{min-height:102px;padding:12px}
+ .stat strong{font-size:21px}
+}
+
 </style></head><body>
 <section id="auth" class="auth"><div class="authcard"><div class="logo">bella gestão</div><div class="tagline">BELEZA • CUIDADO • NEGÓCIO</div><h1 id="authTitle">Seu negócio, mais leve.</h1><p class="muted" id="authDesc">Entre para organizar sua rotina e cuidar de cada detalhe.</p><div id="authError" class="error hidden"></div><form id="authForm"><div class="field" id="nameField"><label>Seu nome</label><input id="fullName" autocomplete="name" placeholder="Como podemos te chamar?"></div><div class="field"><label>E-mail</label><input id="email" type="email" required autocomplete="email" placeholder="voce@email.com"></div><div class="field"><label>Senha</label><input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"></div><button class="btn full" id="authSubmit">Entrar</button></form><div class="authswitch"><span id="switchText">Ainda não tem conta?</span> <button class="link" id="switchAuth">Criar minha conta</button></div></div></section>
 <div id="app" class="app hidden"><aside class="sidebar"><div class="logo">bella gestão</div><div class="sideprofile"><b id="profileName">Seu espaço</b><small id="profileEmail"></small></div><div><div class="navlabel">MENU PRINCIPAL</div><nav class="nav" id="nav"><button class="active" data-page="inicio"><span class="nav-icon">⌂</span><span class="nav-text">Início</span></button><button data-page="agenda"><span class="nav-icon">▦</span><span class="nav-text">Agenda</span></button><button data-page="clientes"><span class="nav-icon">♡</span><span class="nav-text">Clientes</span></button><button data-page="servicos"><span class="nav-icon">✿</span><span class="nav-text">Serviços</span></button><button data-page="financeiro"><span class="nav-icon">↗</span><span class="nav-text">Financeiro</span></button><button data-page="estoque"><span class="nav-icon">▤</span><span class="nav-text">Estoque</span></button><button data-page="minhapagina"><span class="nav-icon">✧</span><span class="nav-text">Minha página</span></button><button id="adminNav" class="hidden" data-page="admin"><span class="nav-icon">♛</span><span class="nav-text">Admin</span></button></nav></div><div class="sidebottom"><button class="btn light full" id="logout">Sair da conta</button><p class="sub">Feito com carinho para quem transforma beleza em negócio ♡</p></div></aside><main class="main"><header class="top"><div><div class="eyebrow">SEU ESPAÇO, ORGANIZADO</div><h1 id="heading">Olá! ✨</h1><div class="sub" id="subheading">Aqui está o resumo do seu negócio.</div></div><div class="actions"><button class="btn light" id="enableNotifications" type="button">🔔 Ativar notificações</button><button class="btn" id="quickAdd">＋ Novo horário</button></div></header>
